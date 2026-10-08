@@ -14,7 +14,7 @@ import CenterPanel from './components/CenterPanel';
 import RightPanel from './components/RightPanel';
 import InsightsPanel from './components/InsightsPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { Activity, Library, ClipboardCheck, AlertTriangle, Plus, Moon, Sun, Settings } from 'lucide-react';
+import { Activity, Library, ClipboardCheck, AlertTriangle, Settings, Moon, Sun } from 'lucide-react';
 import { SavedProgramsDrawer } from './components/program/SavedProgramsDrawer';
 import { ProgramDocumentView } from './components/program/ProgramDocumentView';
 import { UATRunner } from './components/UATRunner';
@@ -63,14 +63,10 @@ export default function App() {
   const [useMockFallback, setUseMockFallback] = useState(false);
   const [isUATOpen, setIsUATOpen] = useState(false);
   const [showInsights, setShowInsights] = useState(false);
+  // ponytail: minimal dark-mode toggle for night-time coach review
+  const [isDark, setIsDark] = useState(() => (typeof window !== 'undefined' ? document.documentElement.classList.contains('dark') : false));
   const devMode = localStorage.getItem('forge_dev_mode') === 'true';
   const [viewMode, setViewMode] = useState<ViewMode>('entry');
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem('forge_dark_mode');
-    return saved ? JSON.parse(saved) : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
-
-
   const [formSourceProgramId, setFormSourceProgramId] = useState<string | undefined>();
   const [formTemplateValues, setFormTemplateValues] = useState<Partial<ProgramRequest> | undefined>();
 
@@ -92,6 +88,11 @@ export default function App() {
   const result = genResult;
   const status = genStatus;
   const errorMessage = genErrorMessage;
+
+  // ponytail: sync dark class, no new theme system
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
 
   // Listen for global events from Library
   useEffect(() => {
@@ -121,33 +122,6 @@ export default function App() {
       } catch (err) {
         console.error('Failed to load saved programs:', err);
         setUseMockFallback(true);
-<<<<<<< HEAD
-      });
-  }, []);
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-    localStorage.setItem('forge_dark_mode', JSON.stringify(isDark));
-  }, [isDark]);
-
-
-
-  const handleGenerate = useCallback(async (builtRequest?: ProgramRequest) => {
-    const req = builtRequest || request;
-    setStatus('loading');
-    setErrorMessage(null);
-    try {
-      let rawPayload: any;
-
-      if (useMockFallback) {
-        rawPayload = await generateProgramMock(req);
-      } else {
-        rawPayload = await apiGenerate(req);
-=======
->>>>>>> origin/main
       }
     };
     loadSavedPrograms();
@@ -810,24 +784,9 @@ export default function App() {
           <button onClick={() => loadScenario('rugby_prop')} className="hover:text-indigo-300 transition-colors">Rugby</button>
           <button onClick={() => loadScenario('tennis_singles')} className="hover:text-indigo-300 transition-colors">Tennis</button>
           <button onClick={() => loadScenario('cricket_bowler')} className="hover:text-indigo-300 transition-colors">Cricket</button>
-<<<<<<< HEAD
-          <span className="text-slate-600">|</span>
-          <button onClick={() => loadScenario('broken')} className="text-amber-400 hover:text-amber-300 transition-colors">Broken Data</button>
-          <button onClick={() => loadScenario('error')} className="text-red-400 hover:text-red-300 transition-colors">API Error</button>
-           <button
-             onClick={() => setIsDark(prev => !prev)}
-             className="flex items-center gap-1.5 hover:text-indigo-300 transition-colors text-slate-400"
-             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-           >
-             {isDark ? (
-               <Sun className="w-4 h-4" />
-             ) : (
-               <Moon className="w-4 h-4" />
-             )}
-           </button>
-
-=======
->>>>>>> origin/main
+          <button onClick={() => setIsDark(v => !v)} className="hover:text-indigo-300 transition-colors" title="Toggle dark mode" aria-label="Toggle dark mode">
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
         </div>
       </header>
 
