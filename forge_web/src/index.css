@@ -39,8 +39,20 @@
 .dark .bg-gray-50            { background-color: #0f172a; } /* slate-900 */
 .dark .bg-gray-100           { background-color: #1e293b; } /* slate-800 */
 .dark .bg-gray-200           { background-color: #334155; } /* slate-700 */
+.dark .bg-gray-300           { background-color: #475569; } /* slate-600 */
+/* bg-gray-500 is used as a modal backdrop (with bg-opacity); keep it dark. */
+.dark .bg-gray-500           { background-color: #020617; } /* slate-950 */
 .dark .hover\:bg-gray-100:hover { background-color: #334155; } /* slate-700 */
 .dark .hover\:bg-gray-200:hover { background-color: #334155; } /* slate-700 */
+.dark .hover\:bg-gray-300:hover { background-color: #475569; } /* slate-600 */
+
+/* Gradient stops built from gray-* (e.g. `from-gray-50 to-white` cards) must
+   invert too, otherwise the light start color bleeds through in dark mode. */
+.dark .from-gray-50          { --tw-gradient-from: #0f172a var(--tw-gradient-from-position); --tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.dark .from-gray-100         { --tw-gradient-from: #1e293b var(--tw-gradient-from-position); --tw-gradient-to: rgb(30 41 59 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.dark .from-gray-400         { --tw-gradient-from: #334155 var(--tw-gradient-from-position); --tw-gradient-to: rgb(51 65 85 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.dark .to-gray-100           { --tw-gradient-to: #1e293b var(--tw-gradient-to-position); }
+.dark .to-gray-500           { --tw-gradient-to: #334155 var(--tw-gradient-to-position); }
 
 .dark .border-slate-100      { border-color: #334155; } /* slate-700 */
 .dark .border-slate-200      { border-color: #334155; } /* slate-700 */
@@ -79,6 +91,7 @@
 .dark .bg-slate-200 .text-slate-500,
 .dark .bg-slate-200 .text-slate-600 { color: #cbd5e1; } /* slate-300 */
 
+.dark .placeholder-gray-300::placeholder,
 .dark .placeholder-gray-400::placeholder,
 .dark .placeholder-gray-500::placeholder { color: #64748b; } /* slate-500 */
 
